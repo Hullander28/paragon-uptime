@@ -2,7 +2,7 @@ name: Paragon Ink uptime monitor
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/10 * * * *"   # every 10 minutes (schedule re-registered Dec 11 2026)
   workflow_dispatch:
     inputs:
       send_test_text:
