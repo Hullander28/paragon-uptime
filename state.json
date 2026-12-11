@@ -1,0 +1,8 @@
+{
+  "consecutive_failures": 0,
+  "down_since": null,
+  "first_failure_at": null,
+  "last_checked": "2026-12-11T03:46:55+00:00",
+  "last_result": "up",
+  "status": "up"
+}
