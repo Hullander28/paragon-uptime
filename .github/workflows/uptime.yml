@@ -1,8 +1,8 @@
 name: Paragon Ink uptime monitor
 
+# The 10-minute schedule moved to the Cloudflare Worker in /cloudflare (GitHub never fired this repo's schedule).
+# This workflow is now manual-only (backup).
 on:
-  schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (schedule re-registered Dec 11 2026)
   workflow_dispatch:
     inputs:
       send_test_text:

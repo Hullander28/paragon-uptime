@@ -1,0 +1,15 @@
+name = "paragon-uptime"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+# KV namespace "paragon-uptime-state" (id is not a secret)
+[[kv_namespaces]]
+binding = "STATE"
+id = "634359a630ba441491182ee782d0ab7b"
+
+[observability]
+enabled = true
