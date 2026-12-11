@@ -9,6 +9,10 @@ on:
         description: "Send ONE test text to the owner (leave off for a normal check)"
         type: boolean
         default: false
+      show_key_prefix:
+        description: "Temporary check: print only the first 6 characters of the Twilio key SID"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,6 +47,12 @@ jobs:
           TWILIO_MESSAGING_SERVICE_SID: ${{ secrets.TWILIO_MESSAGING_SERVICE_SID }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: python3 monitor.py --test-text
+
+      - name: Temporary key prefix check
+        if: github.event_name == 'workflow_dispatch' && inputs.show_key_prefix
+        env:
+          TWILIO_API_KEY: ${{ secrets.TWILIO_API_KEY }}
+        run: echo "TWILIO_API_KEY prefix ${TWILIO_API_KEY:0:6} length ${#TWILIO_API_KEY}"
 
       - name: Check Paragon Ink
         env:
